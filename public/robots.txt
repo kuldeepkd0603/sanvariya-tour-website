@@ -1,5 +1,5 @@
 # robots.txt for Sanvariya Tour & Travels
-# https://sanvariya-tour-website.vercel.app/
+# https://sanvariyatravels.in/
 
 User-agent: *
 Allow: /
@@ -14,4 +14,4 @@ Allow: /icons.svg
 Allow: /favicon.svg
 
 # Sitemap location
-Sitemap: https://sanvariya-tour-website.vercel.app/sitemap.xml
+Sitemap: https://sanvariyatravels.in/sitemap.xml

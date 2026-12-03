@@ -1,104 +1,156 @@
+import { motion, useReducedMotion } from 'framer-motion';
+import { Phone, MessageSquare, ShieldCheck, Clock, MapPin, FileText } from 'lucide-react';
 import { config } from '../data/config';
-import { Shield, Clock, MapPin, Users } from 'lucide-react';
+import OptimizedImage from './OptimizedImage';
 
-const statItems = [
-  { num: '5000+', label: 'Happy Pilgrims', icon: <Users size={22} className="text-brand-saffron" /> },
-  { num: '10+', label: 'Vehicle Types', icon: <Shield size={22} className="text-brand-saffron" /> },
-  { num: '24×7', label: 'Support', icon: <Clock size={22} className="text-brand-saffron" /> },
-  { num: '50+', label: 'Destinations', icon: <MapPin size={22} className="text-brand-saffron" /> },
+const pillars = [
+  {
+    icon: MapPin,
+    title: 'Rooted in Ujjain',
+    desc: 'Serving Ujjain, Indore, Dewas & all-India pilgrimage and family routes.',
+  },
+  {
+    icon: Clock,
+    title: '24×7 Punctual Dispatch',
+    desc: 'Early morning 2:30 AM Bhasma Aarti pickups, railway & Indore airport transfers.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Clean Fleet & Drivers',
+    desc: 'Licensed, courteous drivers experienced on highway & temple circuits.',
+  },
+  {
+    icon: FileText,
+    title: 'Transparent Billing',
+    desc: 'Clear upfront quotes via WhatsApp or call, plus GST invoices for corporate trips.',
+  },
 ];
 
-const AboutSection = () => (
-  <section id="about" className="py-24 bg-white overflow-hidden">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+const AboutSection = () => {
+  const prefersReducedMotion = useReducedMotion();
 
-      {/* Header */}
-      <div className="text-center mb-16">
-        <p className="text-brand-saffron font-semibold tracking-widest text-sm uppercase mb-3">Who We Are</p>
-        <h2 className="section-heading mb-4">About Sanvariya Tour & Travels</h2>
-        <div className="divider-saffron mx-auto mb-6" />
-        <p className="text-slate-500 max-w-3xl mx-auto text-lg leading-relaxed">
-          Based in the holy city of Ujjain, Sanvariya Tour & Travels has been serving pilgrims, families,
-          and corporate travellers across Madhya Pradesh and all of India. We are committed to making your
-          spiritual journeys and travel experiences safe, comfortable, and memorable.
-        </p>
-      </div>
-
-      {/* Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
-        {statItems.map((s) => (
-          <div key={s.label} className="bg-gradient-to-br from-brand-navy to-blue-900 rounded-2xl p-6 text-center shadow-card card-hover">
-            <div className="flex justify-center mb-3">{s.icon}</div>
-            <div className="text-3xl font-bold text-white mb-1">{s.num}</div>
-            <div className="text-slate-400 text-sm">{s.label}</div>
-          </div>
-        ))}
-      </div>
-
-      {/* Why Choose Us */}
-      <div className="text-center mb-12">
-        <p className="text-brand-saffron font-semibold tracking-widest text-sm uppercase mb-3">Our Promise</p>
-        <h3 className="text-3xl md:text-4xl font-bold text-brand-navy mb-4">Why Choose Us?</h3>
-        <div className="divider-saffron mx-auto mb-6" />
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {config.whyChooseUs.map((item, idx) => (
-          <div
-            key={idx}
-            className="group relative bg-white border border-slate-100 rounded-2xl p-6 shadow-card hover:shadow-card-hover card-hover text-center overflow-hidden"
+  return (
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="py-20 lg:py-28 bg-brand-navy text-white border-t border-white/10 overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Authentic Imagery Column */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.7 }}
+            className="lg:col-span-6 relative"
           >
-            {/* Decorative bg glow on hover */}
-            <div className="absolute inset-0 bg-gradient-to-br from-brand-saffron/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl" />
-
-            <div className="relative z-10">
-              <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300 inline-block">
-                {item.icon}
+            <div className="relative rounded-3xl overflow-hidden shadow-editorial border border-white/15 bg-brand-obsidian">
+              <OptimizedImage
+                src="/images/ReligiousPilgrimage.webp"
+                fallbackSrc="/images/ReligiousPilgrimage.png"
+                alt="Sanvariya Tour & Travels fleet outside Mahakaleshwar Temple Ujjain"
+                width={1200}
+                height={750}
+                loading="lazy"
+                className="w-full h-[320px] sm:h-[420px] object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-obsidian via-transparent to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-3">
+                <div className="bg-brand-obsidian/90 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-3 text-white">
+                  <p className="text-[11px] uppercase tracking-widest text-brand-saffron font-semibold">
+                    Service-Area Operations
+                  </p>
+                  <p className="text-sm font-medium mt-0.5">
+                    Doorstep Pickup · Ujjain · Indore · Dewas
+                  </p>
+                </div>
+                <div className="bg-white/95 rounded-xl px-3 py-1.5 shadow-md">
+                  <OptimizedImage
+                    src="/images/logo.webp"
+                    fallbackSrc="/images/logo.png"
+                    alt="Sanvariya Tour & Travels"
+                    width={105}
+                    height={36}
+                    className="h-8 object-contain"
+                  />
+                </div>
               </div>
-              <h4 className="font-bold text-brand-navy text-base mb-2 group-hover:text-brand-saffron transition-colors">
-                {item.title}
-              </h4>
-              <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
+            </div>
+          </motion.div>
+
+          {/* Editorial Content Column */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.7 }}
+            className="lg:col-span-6"
+          >
+            <p className="eyebrow-gold mb-3">About Sanvariya Tour &amp; Travels</p>
+            <h2 id="about-heading" className="section-heading mb-5">
+              Trusted Pilgrimage &amp; Family Travel Partner in Ujjain
+            </h2>
+            <div className="divider-gold mb-6" />
+
+            <p className="text-slate-300 text-base sm:text-lg leading-relaxed mb-5">
+              Based in the sacred city of Ujjain, Madhya Pradesh, <strong className="text-white">{config.business.name}</strong> serves
+              pilgrims, families, and corporate travellers across Ujjain, Indore, Dewas, and all-India outstation
+              routes. Led directly by <strong className="text-white">{config.business.phoneName}</strong> and{' '}
+              <strong className="text-white">{config.business.secondaryPhoneName}</strong>, our focus is simple: clean vehicles, punctual
+              pickups, and respectful hospitality from doorstep to darshan.
+            </p>
+            <p className="text-slate-400 text-base leading-relaxed mb-8">
+              Whether you need a pre-dawn cab at 2:30 AM for Mahakal Bhasma Aarti, a direct pickup from Devi
+              Ahilyabai Holkar Airport in Indore, or a multi-day Force Urbania or Mini Bus for a family yatra, we
+              dispatch directly to your hotel, station, or home.
+            </p>
+
+            {/* 4 Grounded Business Pillars */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+              {pillars.map((p) => {
+                const Icon = p.icon;
+                return (
+                  <div
+                    key={p.title}
+                    className="card-dark rounded-2xl p-4"
+                  >
+                    <div className="flex items-center gap-2.5 mb-1.5">
+                      <span className="w-8 h-8 rounded-lg bg-brand-saffron/15 text-brand-saffron flex items-center justify-center flex-shrink-0">
+                        <Icon size={16} />
+                      </span>
+                      <h3 className="font-sans font-bold text-white text-sm">{p.title}</h3>
+                    </div>
+                    <p className="text-xs text-slate-300 leading-relaxed">{p.desc}</p>
+                  </div>
+                );
+              })}
             </div>
 
-            {/* Bottom accent bar */}
-            <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-saffron to-amber-300 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left rounded-b-2xl" />
-          </div>
-        ))}
-      </div>
-
-      {/* CTA Banner */}
-      <div className="mt-20 rounded-3xl bg-gradient-to-r from-brand-navy via-blue-900 to-brand-navy p-10 md:p-14 text-center relative overflow-hidden shadow-2xl">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.15)_0%,transparent_70%)] pointer-events-none" />
-        <p className="text-brand-saffron font-semibold uppercase tracking-widest text-sm mb-3 relative z-10">
-          Ready for Your Journey?
-        </p>
-        <h3 className="text-3xl md:text-4xl font-bold text-white mb-4 relative z-10">
-          Book Your Ride with Confidence
-        </h3>
-        <p className="text-slate-300 mb-8 max-w-2xl mx-auto relative z-10">
-          Call us or send a WhatsApp message — get an instant quote and confirm your booking in minutes.
-          Available 24×7, even for early morning Bhasma Aarti pickups.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center relative z-10">
-          <a
-            href={`tel:${config.business.phone.replace(/\s/g, '')}`}
-            className="flex items-center gap-2 bg-white text-brand-navy px-8 py-3.5 rounded-full font-bold hover:bg-brand-saffron hover:text-white transition-all shadow-lg hover:shadow-saffron"
-          >
-            📞 {config.business.phone}
-          </a>
-          <a
-            href={`https://wa.me/${config.business.whatsapp}?text=Hello Sanvariya Tour %26 Travels, I want to book a cab.`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-lg hover:shadow-lg"
-          >
-            💬 WhatsApp Us
-          </a>
+            {/* Direct Owner Contact Strip */}
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a
+                href={`tel:${config.business.phone.replace(/\s/g, '')}`}
+                className="inline-flex items-center justify-center gap-2 bg-brand-saffron hover:bg-brand-gold text-brand-obsidian px-6 py-3.5 rounded-full text-sm font-bold transition-all"
+              >
+                <Phone size={16} />
+                Call {config.business.phoneName}: {config.business.phone}
+              </a>
+              <a
+                href={`https://wa.me/${config.business.whatsapp}?text=Hello%20Sanvariya%20Tour%20%26%20Travels,%20I%20would%20like%20to%20enquire%20about%20a%20journey.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1fb858] text-white px-6 py-3.5 rounded-full text-sm font-semibold transition-all"
+              >
+                <MessageSquare size={16} />
+                WhatsApp Enquiry
+              </a>
+            </div>
+          </motion.div>
         </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default AboutSection;
