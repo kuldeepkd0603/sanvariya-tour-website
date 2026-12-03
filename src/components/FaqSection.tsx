@@ -30,15 +30,15 @@ const FaqSection = () => {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="py-20 lg:py-24 bg-brand-cream border-t border-brand-navy/5">
+    <section id="faq" aria-labelledby="faq-heading" className="py-16 lg:py-24 bg-white border-t border-brand-border">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="eyebrow-gold mb-3">Got Questions?</p>
+          <p className="eyebrow-accent mb-2.5">Got Questions?</p>
           <h2 id="faq-heading" className="section-heading mb-4">
             Frequently Asked Questions
           </h2>
-          <div className="divider-gold mx-auto mb-5" />
-          <p className="text-slate-600 text-base sm:text-lg">
+          <div className="divider-accent mx-auto mb-5" />
+          <p className="section-subheading">
             Quick answers about our taxi service in Ujjain, Indore, and Dewas.
           </p>
         </div>
@@ -52,14 +52,14 @@ const FaqSection = () => {
                 itemScope
                 itemProp="mainEntity"
                 itemType="https://schema.org/Question"
-                className={`bg-white rounded-2xl border transition-all duration-300 overflow-hidden shadow-sm ${
-                  isOpen ? 'border-brand-saffron shadow-md' : 'border-brand-navy/10 hover:border-brand-navy/25'
+                className={`bg-brand-surface rounded-2xl border transition-colors overflow-hidden ${
+                  isOpen ? 'border-brand-accent' : 'border-brand-border'
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  className="w-full flex items-center justify-between px-6 py-5 text-left"
+                  className="w-full flex items-center justify-between px-6 py-4 text-left"
                   aria-expanded={isOpen}
                   aria-controls={`faq-answer-${idx}`}
                   id={`faq-question-${idx}`}
@@ -67,7 +67,7 @@ const FaqSection = () => {
                   <span
                     itemProp="name"
                     className={`font-semibold text-sm md:text-base pr-4 transition-colors ${
-                      isOpen ? 'text-brand-gold' : 'text-brand-navy'
+                      isOpen ? 'text-brand-accent' : 'text-brand-ink'
                     }`}
                   >
                     {faq.q}
@@ -75,7 +75,7 @@ const FaqSection = () => {
                   <ChevronDown
                     size={20}
                     aria-hidden="true"
-                    className={`flex-shrink-0 text-brand-gold transition-transform duration-300 ${
+                    className={`flex-shrink-0 text-brand-accent transition-transform duration-200 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -88,11 +88,11 @@ const FaqSection = () => {
                   itemScope
                   itemProp="acceptedAnswer"
                   itemType="https://schema.org/Answer"
-                  className={`transition-all duration-300 ease-in-out ${
+                  className={`transition-all duration-200 ${
                     isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
                   } overflow-hidden`}
                 >
-                  <p itemProp="text" className="text-slate-600 text-sm leading-relaxed px-6 pb-6">
+                  <p itemProp="text" className="text-brand-muted text-sm leading-relaxed px-6 pb-5">
                     {faq.a}
                   </p>
                 </div>
@@ -101,9 +101,9 @@ const FaqSection = () => {
           })}
         </div>
 
-        <div className="mt-12 text-center bg-brand-navy rounded-3xl p-8 shadow-editorial">
-          <p className="text-white font-semibold text-lg mb-2">Still have questions?</p>
-          <p className="text-slate-300 text-sm mb-6">
+        <div className="mt-12 text-center bg-brand-surface border border-brand-border rounded-2xl p-8">
+          <p className="text-brand-ink font-bold text-lg mb-2">Still have questions?</p>
+          <p className="text-brand-muted text-sm mb-6">
             Our dispatch team is available 24×7 to assist with bookings in Ujjain, Indore, Dewas, and beyond.
           </p>
           <a
@@ -111,9 +111,9 @@ const FaqSection = () => {
             target="_blank"
             rel="noopener noreferrer"
             id="faq-whatsapp-btn"
-            className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1fb858] text-white px-8 py-3 rounded-full font-bold text-sm transition-all"
+            className="inline-flex items-center gap-2 bg-brand-accent hover:bg-brand-accent-dark text-white px-7 py-3 rounded-full font-semibold text-sm transition-colors"
           >
-            <MessageSquare size={17} /> Chat with Us on WhatsApp
+            <MessageSquare size={16} /> Chat with Us on WhatsApp
           </a>
         </div>
       </div>

@@ -12,21 +12,21 @@ export interface VehicleItem {
   description: string;
   image: string;
   fallbackImage: string;
+  hasVerifiedPhoto: boolean;
   badge: string;
-  scaleFactor: number;
+  dimensionsMeters: { width: number; height: number; length: number };
   bayLabel: string;
 }
 
 export const config = {
   business: {
     name: 'Sanvariya Tour & Travels',
-    shortName: 'Sanvariya',
+    shortName: 'Sanvariya Travels',
     tagline: 'Your Journey, Our Responsibility',
     devotionalLine: '॥ जय श्री महाकाल ॥',
     windshieldInscription: 'सांवरिया सेठ की कृपा',
     heroHeadline: 'Every Journey, A Story Worth Remembering.',
-    heroSubheading:
-      'Comfortable rides. Memorable destinations. Journeys made simple across Ujjain, Indore, Dewas & All India.',
+    heroSubheading: 'Comfortable rides. Memorable destinations. Journeys made simple.',
     serviceAreas: 'Ujjain | Indore | Dewas | All India Tours',
     location: 'Ujjain, Madhya Pradesh',
     baseCity: 'Dewas, Madhya Pradesh',
@@ -42,10 +42,10 @@ export const config = {
 
   navLinks: [
     { name: 'Home', href: '#home' },
+    { name: 'About Us', href: '#about' },
     { name: 'Services', href: '#services' },
     { name: 'Our Fleet', href: '#vehicles' },
     { name: 'Destinations', href: '#destinations' },
-    { name: 'About Us', href: '#about' },
     { name: 'Contact', href: '#contact' },
   ],
 
@@ -62,12 +62,13 @@ export const config = {
       fuel: 'Petrol / CNG',
       suitableFor: 'Local Darshan, Airport Transfer, Outstation',
       description:
-        'Clean, well-maintained white sedan ideal for couples, small families, Mahakal Darshan, and swift Indore Airport transfers.',
+        'Clean, air-conditioned white sedan ideal for couples, small families, Mahakal Darshan, and Indore Airport pickups.',
       image: '/images/sedan.webp',
       fallbackImage: '/images/sedan.png',
+      hasVerifiedPhoto: true,
       badge: 'Most Popular',
-      scaleFactor: 0.86,
-      bayLabel: 'Bay 01 · Compact Sedan',
+      dimensionsMeters: { width: 1.73, height: 1.51, length: 3.99 },
+      bayLabel: 'Bay 01 · Sedan',
     },
     {
       id: 'v2',
@@ -81,12 +82,13 @@ export const config = {
       fuel: 'Petrol / CNG',
       suitableFor: 'Family Trips, Group Darshan, Local Tours',
       description:
-        'Practical and economical 6-passenger AC carrier suited for temple circuits, local Ujjain darshan, and budget family travel.',
+        'Practical 6-passenger AC carrier well-suited for local Ujjain darshan, Dewas trips, and budget family travel.',
       image: '/images/mpv1.webp',
       fallbackImage: '/images/mpv1.png',
+      hasVerifiedPhoto: true,
       badge: 'Budget Friendly',
-      scaleFactor: 0.9,
-      bayLabel: 'Bay 02 · Practical MUV',
+      dimensionsMeters: { width: 1.47, height: 1.82, length: 3.67 },
+      bayLabel: 'Bay 02 · MUV',
     },
     {
       id: 'v3',
@@ -100,18 +102,19 @@ export const config = {
       fuel: 'Petrol / CNG',
       suitableFor: 'Family Outstation, Premium Local Tours',
       description:
-        'Spacious 3-row family MPV offering smooth highway suspension and generous cabin comfort for Omkareshwar and MP outstation trips.',
+        'Comfortable 3-row family MPV offering smooth highway suspension for Omkareshwar and outstation tours.',
       image: '/images/mpv.webp',
       fallbackImage: '/images/mpv.png',
+      hasVerifiedPhoto: true,
       badge: 'Family Favourite',
-      scaleFactor: 0.95,
-      bayLabel: 'Bay 03 · Family MPV',
+      dimensionsMeters: { width: 1.73, height: 1.69, length: 4.39 },
+      bayLabel: 'Bay 03 · MPV',
     },
     {
       id: 'v4',
-      name: 'Innova Crysta',
-      shortName: 'Innova Crysta',
-      type: 'Luxury SUV',
+      name: 'Toyota Innova',
+      shortName: 'Innova',
+      type: 'Executive MUV / SUV',
       categoryGroup: 'suv-group',
       capacity: '6-7 Passengers',
       luggage: '4 Large Bags',
@@ -119,17 +122,18 @@ export const config = {
       fuel: 'Diesel',
       suitableFor: 'Premium Outstation, Corporate, VIP Travel',
       description:
-        'Executive long-distance highway cruiser preferred for VIP guests, corporate delegations, and multi-day pilgrimage journeys.',
+        'Spacious highway cruiser preferred for long-distance pilgrimage circuits, executive guests, and corporate travel.',
       image: '/images/suv.webp',
       fallbackImage: '/images/suv.png',
-      badge: 'Premium',
-      scaleFactor: 1.0,
-      bayLabel: 'Bay 04 · Executive SUV',
+      hasVerifiedPhoto: true,
+      badge: 'Executive',
+      dimensionsMeters: { width: 1.83, height: 1.79, length: 4.73 },
+      bayLabel: 'Bay 04 · Executive',
     },
     {
       id: 'v5',
       name: 'Force Urbania',
-      shortName: 'Force Urbania',
+      shortName: 'Urbania',
       type: 'Luxury Traveller',
       categoryGroup: 'suv-group',
       capacity: '13-17 Passengers',
@@ -138,31 +142,33 @@ export const config = {
       fuel: 'Diesel',
       suitableFor: 'Group Tours, Wedding, Corporate Events',
       description:
-        'Modern high-roof group coach with wide aisle, individual AC vents, and panoramic windows for extended family yatras and events.',
+        'High-roof group coach with wide cabin aisle and panoramic windows for extended family yatras and group events.',
       image: '/images/traveller.webp',
       fallbackImage: '/images/traveller.png',
-      badge: 'Group Travel',
-      scaleFactor: 1.12,
-      bayLabel: 'Bay 05 · Group Van',
+      hasVerifiedPhoto: true,
+      badge: 'Group Comfort',
+      dimensionsMeters: { width: 2.09, height: 2.55, length: 5.44 },
+      bayLabel: 'Bay 05 · Urbania',
     },
     {
       id: 'v6',
-      name: 'Mini Bus',
-      shortName: 'Mini Bus',
-      type: 'Mini Bus',
+      name: 'Force Traveller',
+      shortName: 'Traveller',
+      type: 'Group Traveller',
       categoryGroup: 'suv-group',
-      capacity: '20-25 Passengers',
-      luggage: 'Overhead Storage',
+      capacity: '17-26 Passengers',
+      luggage: 'Overhead & Rear Storage',
       ac: true,
       fuel: 'Diesel',
-      suitableFor: 'Large Groups, Pilgrimages, School Trips',
+      suitableFor: 'Large Groups, Pilgrimages, Outstation Yatras',
       description:
-        'Full-size 20-25 seater AC mini coach built for large pilgrimage groups, wedding baraats, and inter-state group tours.',
-      image: '/images/bus.webp',
-      fallbackImage: '/images/bus.png',
+        'Full-size Force Traveller coach for large pilgrimage groups, weddings, and multi-day outstation tours. (3D scan & vehicle reference photo capture pending.)',
+      image: '/images/GroupTravel.webp',
+      fallbackImage: '/images/GroupTravel.png',
+      hasVerifiedPhoto: false,
       badge: 'Large Group',
-      scaleFactor: 1.2,
-      bayLabel: 'Bay 06 · 25-Seater Coach',
+      dimensionsMeters: { width: 1.98, height: 2.67, length: 6.2 },
+      bayLabel: 'Bay 06 · Traveller',
     },
   ] as VehicleItem[],
 
@@ -235,7 +241,7 @@ export const config = {
       name: 'Group Travel',
       category: 'Group Coaches',
       description:
-        'Force Urbania and Mini Bus available for group pilgrimages, family tours, picnics and community events.',
+        'Force Urbania and Force Traveller / group coaches available for pilgrimages, family tours, picnics and events.',
       image: '/images/GroupTravel.webp',
       fallbackImage: '/images/GroupTravel.png',
     },
@@ -341,7 +347,7 @@ export const config = {
       image: '/images/mahakaldarshan.webp',
       fallbackImage: '/images/mahakaldarshan.png',
       highlights: ['Khatu Shyam Mandir', 'Salasar Balaji', 'Sikar', 'Jhunjhunu'],
-      vehicles: ['Innova', 'Urbania', 'Mini Bus'],
+      vehicles: ['Innova', 'Urbania', 'Traveller'],
       inclusions: ['Pickup & Drop', 'Driver Charges', 'Fuel', 'Tolls'],
       exclusions: ['Hotel Stay', 'Meals', 'Entry Fees'],
       description:
@@ -356,7 +362,7 @@ export const config = {
       image: '/images/somnath.webp',
       fallbackImage: '/images/somnath.jpg',
       highlights: ['Somnath Temple', 'Gir National Park', 'Diu Island', 'Junagarh'],
-      vehicles: ['Innova', 'Urbania', 'Mini Bus'],
+      vehicles: ['Innova', 'Urbania', 'Traveller'],
       inclusions: ['Pickup & Drop', 'Driver', 'Fuel', 'Tolls', 'Parking'],
       exclusions: ['Hotel', 'Meals', 'Entry Fees', 'Ferry'],
       description:
@@ -494,7 +500,7 @@ export const config = {
   ],
 
   whyChooseUs: [
-    { icon: 'Car', title: 'Multiple Vehicle Options', desc: 'From sedans to mini buses — well-kept vehicles for every group size and budget.' },
+    { icon: 'Car', title: 'Multiple Vehicle Options', desc: 'From sedans to group travellers — well-kept vehicles for every group size and budget.' },
     { icon: 'MapPin', title: 'Local Route Knowledge', desc: 'Deep knowledge of Ujjain, Indore, Dewas and MP pilgrimage routes.' },
     { icon: 'MessageSquare', title: 'Easy WhatsApp Booking', desc: 'Book your cab directly via WhatsApp — no app download needed.' },
     { icon: 'Receipt', title: 'Transparent Pricing', desc: 'Clear fare quotes shared upfront before your trip begins.' },
@@ -515,7 +521,7 @@ export const config = {
     },
     {
       q: 'What vehicles are available for Omkareshwar trip?',
-      a: 'For Omkareshwar, we offer Dzire, Ertiga, Innova Crysta and Force Urbania for groups.',
+      a: 'For Omkareshwar, we offer Dzire, Ertiga, Toyota Innova and Force Urbania for groups.',
     },
     {
       q: 'Do you charge extra for night trips?',

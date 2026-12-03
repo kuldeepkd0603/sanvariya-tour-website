@@ -51,102 +51,110 @@ Please share the best available price.`;
   };
 
   return (
-    <section id="booking-form" aria-labelledby="booking-heading" className="py-20 lg:py-28 bg-white">
+    <section
+      id="booking-form"
+      aria-labelledby="booking-heading"
+      className="py-16 lg:py-24 bg-brand-surface border-t border-brand-border"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Direct Dispatch & Contact Panel */}
-          <div className="lg:col-span-5">
-            <p className="eyebrow-gold mb-3">Reserve Your Ride</p>
+          {/* Contact Information */}
+          <div id="contact" className="lg:col-span-5">
+            <p className="eyebrow-accent mb-2.5">Book &amp; Contact</p>
             <h2 id="booking-heading" className="section-heading mb-4">
               Booking &amp; 24×7 Dispatch
             </h2>
-            <div className="divider-gold mb-6" />
-            <p className="text-slate-600 text-base leading-relaxed mb-8">
+            <div className="divider-accent mb-6" />
+            <p className="text-brand-muted text-base leading-relaxed mb-8">
               Share your pickup point, destination, travel date, and preferred vehicle. Your enquiry opens
-              directly in WhatsApp with our Ujjain dispatch team — no middleman, no hidden fees.
+              directly in WhatsApp with our Ujjain team for fast confirmation.
             </p>
 
             <div className="space-y-4">
-              <div className="bg-brand-cream rounded-2xl p-5 border border-brand-navy/10 flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-brand-navy text-brand-saffron flex items-center justify-center flex-shrink-0">
+              <div className="surface-card p-5 flex items-start gap-4">
+                <div className="w-10 h-10 rounded-xl bg-brand-accent-soft text-brand-accent flex items-center justify-center flex-shrink-0">
                   <Phone size={18} />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-brand-muted mb-1">
                     Direct Phone Numbers
                   </p>
                   <a
                     href={`tel:${config.business.phone.replace(/[^0-9+]/g, '')}`}
-                    className="block font-bold text-brand-navy hover:text-brand-gold transition-colors text-base"
+                    className="block font-bold text-brand-ink hover:text-brand-accent transition-colors text-base"
                   >
-                    {config.business.phone} <span className="font-normal text-sm text-slate-600">({config.business.phoneName})</span>
+                    {config.business.phone}{' '}
+                    <span className="font-normal text-sm text-brand-muted">({config.business.phoneName})</span>
                   </a>
                   <a
                     href={`tel:${config.business.secondaryPhone.replace(/[^0-9+]/g, '')}`}
-                    className="block font-bold text-brand-navy hover:text-brand-gold transition-colors text-base mt-1"
+                    className="block font-bold text-brand-ink hover:text-brand-accent transition-colors text-base mt-1"
                   >
-                    {config.business.secondaryPhone} <span className="font-normal text-sm text-slate-600">({config.business.secondaryPhoneName})</span>
+                    {config.business.secondaryPhone}{' '}
+                    <span className="font-normal text-sm text-brand-muted">
+                      ({config.business.secondaryPhoneName})
+                    </span>
                   </a>
                 </div>
               </div>
 
-              <div className="bg-brand-cream rounded-2xl p-5 border border-brand-navy/10 flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#25D366] text-white flex items-center justify-center flex-shrink-0">
+              <div className="surface-card p-5 flex items-start gap-4">
+                <div className="w-10 h-10 rounded-xl bg-brand-accent text-white flex items-center justify-center flex-shrink-0">
                   <MessageSquare size={18} />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
-                    Instant WhatsApp Desk
+                  <p className="text-xs font-semibold uppercase tracking-wider text-brand-muted mb-1">
+                    WhatsApp Dispatch
                   </p>
                   <a
                     href={`https://wa.me/${config.business.whatsapp}?text=Hello%20Sanvariya%20Tour%20%26%20Travels,%20I%20want%20to%20book%20a%20cab.`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-bold text-brand-navy hover:text-[#1fb858] transition-colors text-base"
+                    className="font-bold text-brand-ink hover:text-brand-accent transition-colors text-base"
                   >
                     +{config.business.whatsapp}
                   </a>
-                  <p className="text-xs text-slate-500 mt-0.5">Fast fare quote &amp; cab confirmation</p>
+                  <p className="text-xs text-brand-muted mt-0.5">Instant fare quote &amp; trip confirmation</p>
                 </div>
               </div>
 
-              <div className="bg-brand-cream rounded-2xl p-5 border border-brand-navy/10 flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-brand-navy text-brand-saffron flex items-center justify-center flex-shrink-0">
+              <div className="surface-card p-5 flex items-start gap-4">
+                <div className="w-10 h-10 rounded-xl bg-brand-accent-soft text-brand-accent flex items-center justify-center flex-shrink-0">
                   <Mail size={18} />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
-                    Email &amp; Operating Hours
+                  <p className="text-xs font-semibold uppercase tracking-wider text-brand-muted mb-1">
+                    Email &amp; Hours
                   </p>
                   <a
                     href={`mailto:${config.business.email}`}
-                    className="font-semibold text-brand-navy hover:text-brand-gold transition-colors text-sm block"
+                    className="font-semibold text-brand-ink hover:text-brand-accent transition-colors text-sm block"
                   >
                     {config.business.email}
                   </a>
-                  <p className="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
-                    <Clock size={12} className="text-brand-gold" /> {config.business.hours} ·{' '}
-                    <MapPin size={12} className="text-brand-gold" /> Ujjain, Indore &amp; Dewas
+                  <p className="text-xs text-brand-muted mt-1 flex items-center gap-1.5">
+                    <Clock size={12} className="text-brand-accent" /> {config.business.hours} ·{' '}
+                    <MapPin size={12} className="text-brand-accent" /> Ujjain, Indore &amp; Dewas
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Form Card */}
+          {/* Booking Form */}
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-3xl shadow-editorial border border-brand-navy/10 overflow-hidden">
-              <div className="bg-brand-navy px-6 py-6 sm:px-8">
-                <h3 className="text-2xl font-semibold text-white">Quick Booking &amp; Enquiry</h3>
-                <p className="text-slate-300 text-sm mt-1">
+            <div className="surface-card overflow-hidden">
+              <div className="bg-white px-6 py-6 sm:px-8 border-b border-brand-border">
+                <h3 className="text-2xl font-bold text-brand-ink">Quick Booking &amp; Enquiry</h3>
+                <p className="text-brand-muted text-sm mt-1">
                   Get a free fare quote directly on WhatsApp — zero booking app needed
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-5" aria-label="Taxi booking enquiry form">
+              <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-5 bg-white" aria-label="Taxi booking enquiry form">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label htmlFor="booking-name" className="block text-sm font-semibold text-brand-navy mb-1.5">
+                    <label htmlFor="booking-name" className="block text-sm font-semibold text-brand-ink mb-1.5">
                       Name *
                     </label>
                     <input
@@ -156,12 +164,12 @@ Please share the best available price.`;
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-saffron focus:border-brand-saffron outline-none transition text-sm"
+                      className="w-full px-4 py-2.5 bg-white border border-brand-border rounded-xl text-brand-ink placeholder-brand-muted/70 focus:ring-2 focus:ring-brand-accent focus:border-brand-accent outline-none transition text-sm"
                       placeholder="Your Full Name"
                     />
                   </div>
                   <div>
-                    <label htmlFor="booking-mobile" className="block text-sm font-semibold text-brand-navy mb-1.5">
+                    <label htmlFor="booking-mobile" className="block text-sm font-semibold text-brand-ink mb-1.5">
                       Mobile Number *
                     </label>
                     <input
@@ -171,12 +179,12 @@ Please share the best available price.`;
                       name="mobile"
                       value={formData.mobile}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-saffron focus:border-brand-saffron outline-none transition text-sm"
+                      className="w-full px-4 py-2.5 bg-white border border-brand-border rounded-xl text-brand-ink placeholder-brand-muted/70 focus:ring-2 focus:ring-brand-accent focus:border-brand-accent outline-none transition text-sm"
                       placeholder="+91 9XXXXXXXXX"
                     />
                   </div>
                   <div>
-                    <label htmlFor="booking-pickup" className="block text-sm font-semibold text-brand-navy mb-1.5">
+                    <label htmlFor="booking-pickup" className="block text-sm font-semibold text-brand-ink mb-1.5">
                       Pickup Location *
                     </label>
                     <input
@@ -186,12 +194,12 @@ Please share the best available price.`;
                       name="pickup"
                       value={formData.pickup}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-saffron focus:border-brand-saffron outline-none transition text-sm"
-                      placeholder="e.g. Ujjain Railway Station / Indore Airport"
+                      className="w-full px-4 py-2.5 bg-white border border-brand-border rounded-xl text-brand-ink placeholder-brand-muted/70 focus:ring-2 focus:ring-brand-accent focus:border-brand-accent outline-none transition text-sm"
+                      placeholder="e.g. Ujjain Station / Indore Airport"
                     />
                   </div>
                   <div>
-                    <label htmlFor="booking-drop" className="block text-sm font-semibold text-brand-navy mb-1.5">
+                    <label htmlFor="booking-drop" className="block text-sm font-semibold text-brand-ink mb-1.5">
                       Destination / Drop Location *
                     </label>
                     <input
@@ -201,12 +209,12 @@ Please share the best available price.`;
                       name="drop"
                       value={formData.drop}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-saffron focus:border-brand-saffron outline-none transition text-sm"
+                      className="w-full px-4 py-2.5 bg-white border border-brand-border rounded-xl text-brand-ink placeholder-brand-muted/70 focus:ring-2 focus:ring-brand-accent focus:border-brand-accent outline-none transition text-sm"
                       placeholder="e.g. Mahakaleshwar / Omkareshwar"
                     />
                   </div>
                   <div>
-                    <label htmlFor="booking-travel-date" className="block text-sm font-semibold text-brand-navy mb-1.5">
+                    <label htmlFor="booking-travel-date" className="block text-sm font-semibold text-brand-ink mb-1.5">
                       Travel Date *
                     </label>
                     <input
@@ -216,11 +224,11 @@ Please share the best available price.`;
                       name="travelDate"
                       value={formData.travelDate}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-saffron focus:border-brand-saffron outline-none transition text-sm"
+                      className="w-full px-4 py-2.5 bg-white border border-brand-border rounded-xl text-brand-ink focus:ring-2 focus:ring-brand-accent focus:border-brand-accent outline-none transition text-sm"
                     />
                   </div>
                   <div>
-                    <label htmlFor="booking-return-date" className="block text-sm font-semibold text-brand-navy mb-1.5">
+                    <label htmlFor="booking-return-date" className="block text-sm font-semibold text-brand-ink mb-1.5">
                       Return Date (Optional)
                     </label>
                     <input
@@ -229,11 +237,11 @@ Please share the best available price.`;
                       name="returnDate"
                       value={formData.returnDate}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-saffron focus:border-brand-saffron outline-none transition text-sm"
+                      className="w-full px-4 py-2.5 bg-white border border-brand-border rounded-xl text-brand-ink focus:ring-2 focus:ring-brand-accent focus:border-brand-accent outline-none transition text-sm"
                     />
                   </div>
                   <div>
-                    <label htmlFor="booking-passengers" className="block text-sm font-semibold text-brand-navy mb-1.5">
+                    <label htmlFor="booking-passengers" className="block text-sm font-semibold text-brand-ink mb-1.5">
                       Number of Passengers *
                     </label>
                     <input
@@ -244,12 +252,12 @@ Please share the best available price.`;
                       name="passengers"
                       value={formData.passengers}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-saffron focus:border-brand-saffron outline-none transition text-sm"
+                      className="w-full px-4 py-2.5 bg-white border border-brand-border rounded-xl text-brand-ink placeholder-brand-muted/70 focus:ring-2 focus:ring-brand-accent focus:border-brand-accent outline-none transition text-sm"
                       placeholder="e.g. 4"
                     />
                   </div>
                   <div>
-                    <label htmlFor="booking-trip-type" className="block text-sm font-semibold text-brand-navy mb-1.5">
+                    <label htmlFor="booking-trip-type" className="block text-sm font-semibold text-brand-ink mb-1.5">
                       Trip Type *
                     </label>
                     <select
@@ -258,7 +266,7 @@ Please share the best available price.`;
                       name="tripType"
                       value={formData.tripType}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-saffron focus:border-brand-saffron outline-none transition bg-white text-sm"
+                      className="w-full px-4 py-2.5 bg-white border border-brand-border rounded-xl text-brand-ink focus:ring-2 focus:ring-brand-accent focus:border-brand-accent outline-none transition text-sm"
                     >
                       <option>One Way</option>
                       <option>Round Trip</option>
@@ -269,7 +277,7 @@ Please share the best available price.`;
                     </select>
                   </div>
                   <div className="sm:col-span-2">
-                    <label htmlFor="booking-vehicle" className="block text-sm font-semibold text-brand-navy mb-1.5">
+                    <label htmlFor="booking-vehicle" className="block text-sm font-semibold text-brand-ink mb-1.5">
                       Vehicle Preference
                     </label>
                     <select
@@ -277,7 +285,7 @@ Please share the best available price.`;
                       name="vehicleType"
                       value={selectedVehicle}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-saffron focus:border-brand-saffron outline-none transition bg-white text-sm"
+                      className="w-full px-4 py-2.5 bg-white border border-brand-border rounded-xl text-brand-ink focus:ring-2 focus:ring-brand-accent focus:border-brand-accent outline-none transition text-sm"
                     >
                       <option value="">Let us suggest the best vehicle</option>
                       {config.vehicles.map((v) => (
@@ -292,7 +300,7 @@ Please share the best available price.`;
                 <button
                   id="get-quote-btn"
                   type="submit"
-                  className="w-full bg-brand-saffron hover:bg-brand-gold text-brand-navy py-4 rounded-full text-base font-bold transition-all shadow-gold flex items-center justify-center gap-2"
+                  className="w-full bg-brand-accent hover:bg-brand-accent-dark text-white py-3.5 rounded-full text-base font-semibold transition-colors shadow-sm flex items-center justify-center gap-2"
                 >
                   <MessageSquare size={18} />
                   Get a Free Quote via WhatsApp

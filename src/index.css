@@ -5,66 +5,53 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #050B16;
-    color-scheme: dark;
+    background-color: #FFFFFF;
+    color-scheme: light;
   }
 
   body {
-    @apply text-slate-200 antialiased bg-brand-obsidian selection:bg-brand-saffron/30 selection:text-white;
-    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+    @apply text-brand-ink antialiased bg-brand-bg selection:bg-brand-accent/15 selection:text-brand-ink;
+    font-family: 'Inter', 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
     overflow-x: hidden;
   }
 
-  h1, h2, h3, .font-editorial {
-    font-family: 'Playfair Display', 'Noto Sans Devanagari', Georgia, serif;
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+    color: #0F233F;
   }
 }
 
 @layer utilities {
-  .text-shadow {
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
-  }
-  .text-shadow-lg {
-    text-shadow: 0 6px 26px rgba(0, 0, 0, 0.85);
-  }
-  .glass-dark {
-    background: rgba(9, 19, 36, 0.78);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-  }
-  .card-dark {
-    background: linear-gradient(180deg, rgba(16, 31, 56, 0.85) 0%, rgba(9, 19, 36, 0.95) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
   .section-heading {
-    @apply text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight leading-[1.15];
+    @apply text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-brand-ink tracking-tight leading-[1.16];
   }
-  .section-heading-light {
-    @apply text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight leading-[1.15];
+  .section-subheading {
+    @apply text-base sm:text-lg text-brand-muted leading-relaxed;
   }
-  .divider-gold {
-    @apply w-16 h-[2px] bg-brand-saffron;
+  .eyebrow-accent {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-brand-saffron;
   }
-  .eyebrow-gold {
-    @apply text-xs font-semibold uppercase tracking-[0.22em] text-brand-saffron;
+  .divider-accent {
+    @apply w-14 h-[2px] bg-brand-saffron;
+  }
+  .surface-card {
+    @apply bg-white border border-brand-border rounded-2xl shadow-card;
   }
 }
 
-/* Custom dark scrollbars */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #050B16;
+  background: #F7F8FA;
 }
 ::-webkit-scrollbar-thumb {
-  background: #B8862D;
+  background: #CBD5E1;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #D4A24C;
+  background: #0F2C59;
 }
 
 @media (prefers-reduced-motion: reduce) {

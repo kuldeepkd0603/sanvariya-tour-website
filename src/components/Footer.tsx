@@ -6,34 +6,32 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 const Footer = () => {
   return (
-    <footer className="bg-brand-navy text-slate-300 pt-16 pb-8 border-t border-white/10" aria-label="Site footer">
+    <footer className="bg-white text-brand-muted pt-16 pb-8 border-t border-brand-border" aria-label="Site footer">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-          {/* Brand Column with Original Logo */}
+          {/* Original Brand & Logo */}
           <div itemScope itemType="https://schema.org/TaxiService">
             <a href="#home" aria-label="Sanvariya Tour & Travels – Home" className="inline-block mb-4">
-              <div className="bg-white rounded-xl px-3 py-1.5 inline-block shadow">
-                <OptimizedImage
-                  src="/images/logo.webp"
-                  fallbackSrc="/images/logo.png"
-                  alt="Sanvariya Tour and Travels – Taxi Service Ujjain"
-                  width={160}
-                  height={64}
-                  className="h-14 object-contain"
-                />
-              </div>
+              <OptimizedImage
+                src="/images/logo.webp"
+                fallbackSrc="/images/logo.png"
+                alt="Sanvariya Tour and Travels – Taxi Service Ujjain"
+                width={160}
+                height={64}
+                className="h-14 object-contain"
+              />
             </a>
-            <p className="mb-1 text-white font-semibold" itemProp="name">
+            <p className="mb-1 text-brand-ink font-bold" itemProp="name">
               {config.business.name}
             </p>
-            <p className="mb-3 text-brand-saffron text-xs font-medium italic" itemProp="description">
+            <p className="mb-3 text-brand-accent text-xs font-semibold italic" itemProp="description">
               {config.business.tagline}
             </p>
-            <p className="text-slate-400 text-sm mb-6 leading-relaxed">
-              Trusted taxi &amp; cab service in <strong className="text-slate-200">Ujjain</strong>,{' '}
-              <strong className="text-slate-200">Indore</strong> &amp;{' '}
-              <strong className="text-slate-200">Dewas</strong>. Pilgrimage tours, outstation travel,
-              and airport transfers 24×7.
+            <p className="text-brand-muted text-sm mb-6 leading-relaxed">
+              Trusted taxi &amp; cab service in <strong className="text-brand-ink">Ujjain</strong>,{' '}
+              <strong className="text-brand-ink">Indore</strong> &amp;{' '}
+              <strong className="text-brand-ink">Dewas</strong>. Pilgrimage tours, outstation travel, and
+              airport transfers 24×7.
             </p>
             <div className="flex gap-3">
               <a
@@ -41,21 +39,21 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#25D366] hover:text-white transition-colors"
+                className="w-10 h-10 rounded-full bg-brand-surface border border-brand-border text-brand-ink flex items-center justify-center hover:bg-brand-accent hover:text-white hover:border-brand-accent transition-colors"
               >
                 <MessageSquare size={18} aria-hidden="true" />
               </a>
               <a
                 href={`tel:${config.business.phone.replace(/[^0-9+]/g, '')}`}
                 aria-label="Call us"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-saffron hover:text-brand-navy transition-colors"
+                className="w-10 h-10 rounded-full bg-brand-surface border border-brand-border text-brand-ink flex items-center justify-center hover:bg-brand-accent hover:text-white hover:border-brand-accent transition-colors"
               >
                 <Phone size={18} aria-hidden="true" />
               </a>
               <a
                 href={`mailto:${config.business.email}`}
                 aria-label="Email us"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-saffron hover:text-brand-navy transition-colors"
+                className="w-10 h-10 rounded-full bg-brand-surface border border-brand-border text-brand-ink flex items-center justify-center hover:bg-brand-accent hover:text-white hover:border-brand-accent transition-colors"
               >
                 <Mail size={18} aria-hidden="true" />
               </a>
@@ -64,86 +62,86 @@ const Footer = () => {
 
           {/* Navigation */}
           <nav aria-label="Quick links">
-            <h4 className="text-base font-bold text-white mb-4 font-sans">Quick Links</h4>
+            <h4 className="text-sm font-bold uppercase tracking-wider text-brand-ink mb-4">Quick Links</h4>
             <ul className="space-y-2.5 text-sm">
-              <li><a href="#home" className="hover:text-brand-saffron transition-colors">Home</a></li>
-              <li><a href="#about" className="hover:text-brand-saffron transition-colors">About Us</a></li>
-              <li><a href="#vehicles" className="hover:text-brand-saffron transition-colors">Our Fleet</a></li>
-              <li><a href="#fleet-showcase" className="hover:text-brand-saffron transition-colors">Fleet Forecourt</a></li>
-              <li><a href="#services" className="hover:text-brand-saffron transition-colors">Services</a></li>
-              <li><a href="#destinations" className="hover:text-brand-saffron transition-colors">Destinations</a></li>
-              <li><a href="#packages" className="hover:text-brand-saffron transition-colors">Tour Packages</a></li>
-              <li><a href="#faq" className="hover:text-brand-saffron transition-colors">FAQ</a></li>
+              <li><a href="#home" className="hover:text-brand-accent transition-colors">Home</a></li>
+              <li><a href="#experience-3d" className="hover:text-brand-accent transition-colors">3D Office &amp; Fleet</a></li>
+              <li><a href="#about" className="hover:text-brand-accent transition-colors">About Us</a></li>
+              <li><a href="#vehicles" className="hover:text-brand-accent transition-colors">Our Fleet</a></li>
+              <li><a href="#services" className="hover:text-brand-accent transition-colors">Services</a></li>
+              <li><a href="#destinations" className="hover:text-brand-accent transition-colors">Destinations</a></li>
+              <li><a href="#packages" className="hover:text-brand-accent transition-colors">Tour Packages</a></li>
+              <li><a href="#faq" className="hover:text-brand-accent transition-colors">FAQ</a></li>
             </ul>
           </nav>
 
-          {/* Services & Destinations */}
+          {/* Popular Services */}
           <div>
-            <h4 className="text-base font-bold text-white mb-4 font-sans">Services &amp; Routes</h4>
+            <h4 className="text-sm font-bold uppercase tracking-wider text-brand-ink mb-4">Services &amp; Routes</h4>
             <ul className="space-y-2.5 text-sm">
-              <li><a href="#booking-form" className="hover:text-brand-saffron transition-colors">Taxi Service in Ujjain</a></li>
-              <li><a href="#booking-form" className="hover:text-brand-saffron transition-colors">Mahakal Darshan Cab</a></li>
-              <li><a href="#booking-form" className="hover:text-brand-saffron transition-colors">Ujjain to Indore Taxi</a></li>
-              <li><a href="#booking-form" className="hover:text-brand-saffron transition-colors">Ujjain to Omkareshwar Cab</a></li>
-              <li><a href="#service-areas" className="hover:text-brand-saffron transition-colors">Taxi Service in Indore</a></li>
-              <li><a href="#service-areas" className="hover:text-brand-saffron transition-colors">Taxi Service in Dewas</a></li>
-              <li><a href="#packages" className="hover:text-brand-saffron transition-colors">Pilgrimage Tour Packages</a></li>
-              <li><a href="#booking-form" className="hover:text-brand-saffron transition-colors">Outstation Cab Service</a></li>
+              <li><a href="#booking-form" className="hover:text-brand-accent transition-colors">Taxi Service in Ujjain</a></li>
+              <li><a href="#booking-form" className="hover:text-brand-accent transition-colors">Mahakal Darshan Cab</a></li>
+              <li><a href="#booking-form" className="hover:text-brand-accent transition-colors">Ujjain to Indore Taxi</a></li>
+              <li><a href="#booking-form" className="hover:text-brand-accent transition-colors">Ujjain to Omkareshwar Cab</a></li>
+              <li><a href="#service-areas" className="hover:text-brand-accent transition-colors">Taxi Service in Indore</a></li>
+              <li><a href="#service-areas" className="hover:text-brand-accent transition-colors">Taxi Service in Dewas</a></li>
+              <li><a href="#packages" className="hover:text-brand-accent transition-colors">Pilgrimage Tour Packages</a></li>
+              <li><a href="#booking-form" className="hover:text-brand-accent transition-colors">Outstation Cab Service</a></li>
             </ul>
           </div>
 
-          {/* Verified Contact NAP */}
-          <div id="contact" itemScope itemType="https://schema.org/TaxiService">
-            <h4 className="text-base font-bold text-white mb-4 font-sans">Contact Us</h4>
+          {/* Contact Info */}
+          <div itemScope itemType="https://schema.org/TaxiService">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-brand-ink mb-4">Contact Us</h4>
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
-                <MapPin size={18} className="text-brand-saffron flex-shrink-0 mt-0.5" aria-hidden="true" />
+                <MapPin size={18} className="text-brand-accent flex-shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <p itemProp="areaServed" className="text-white font-medium">Service Area</p>
-                  <p className="text-slate-400">Ujjain, Indore &amp; Dewas, Madhya Pradesh</p>
+                  <p itemProp="areaServed" className="text-brand-ink font-semibold">Service Area</p>
+                  <p>Ujjain, Indore &amp; Dewas, Madhya Pradesh</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <Phone size={18} className="text-brand-saffron flex-shrink-0 mt-0.5" aria-hidden="true" />
+                <Phone size={18} className="text-brand-accent flex-shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <a
                     href={`tel:${config.business.phone.replace(/[^0-9+]/g, '')}`}
                     itemProp="telephone"
-                    className="hover:text-white transition-colors block"
+                    className="hover:text-brand-accent text-brand-ink font-medium transition-colors block"
                   >
                     {config.business.phone} ({config.business.phoneName})
                   </a>
                   <a
                     href={`tel:${config.business.secondaryPhone.replace(/[^0-9+]/g, '')}`}
-                    className="hover:text-white transition-colors block mt-1"
+                    className="hover:text-brand-accent text-brand-ink font-medium transition-colors block mt-1"
                   >
                     {config.business.secondaryPhone} ({config.business.secondaryPhoneName})
                   </a>
                 </div>
               </li>
               <li className="flex items-center gap-3">
-                <MessageSquare size={18} className="text-brand-saffron flex-shrink-0" aria-hidden="true" />
+                <MessageSquare size={18} className="text-brand-accent flex-shrink-0" aria-hidden="true" />
                 <a
                   href={`https://wa.me/${config.business.whatsapp}?text=Hello%20Sanvariya%20Tour%20%26%20Travels%20🙏%0AI%20want%20to%20book%20a%20taxi%20in%20Ujjain.`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-brand-accent transition-colors"
                 >
                   WhatsApp: +{config.business.whatsapp}
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <Mail size={18} className="text-brand-saffron flex-shrink-0" aria-hidden="true" />
+                <Mail size={18} className="text-brand-accent flex-shrink-0" aria-hidden="true" />
                 <a
                   href={`mailto:${config.business.email}`}
                   itemProp="email"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-brand-accent transition-colors"
                 >
                   {config.business.email}
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <Clock size={18} className="text-brand-saffron flex-shrink-0" aria-hidden="true" />
+                <Clock size={18} className="text-brand-accent flex-shrink-0" aria-hidden="true" />
                 <span itemProp="openingHours" content="Mo-Su 00:00-23:59">
                   Available 24×7 — including early morning
                 </span>
@@ -152,15 +150,15 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-400">
+        <div className="border-t border-brand-border pt-8 flex flex-col md:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
           <p>© {CURRENT_YEAR} {config.business.name}. All rights reserved.</p>
           <p className="text-center">
-            Taxi Service in <a href="#home" className="hover:text-brand-saffron transition-colors">Ujjain</a> ·{' '}
-            <a href="#service-areas" className="hover:text-brand-saffron transition-colors">Indore</a> ·{' '}
-            <a href="#service-areas" className="hover:text-brand-saffron transition-colors">Dewas</a>
+            Taxi Service in <a href="#home" className="hover:text-brand-accent transition-colors">Ujjain</a> ·{' '}
+            <a href="#service-areas" className="hover:text-brand-accent transition-colors">Indore</a> ·{' '}
+            <a href="#service-areas" className="hover:text-brand-accent transition-colors">Dewas</a>
           </p>
           <p>
-            <a href="/sitemap.xml" className="hover:text-brand-saffron transition-colors" target="_blank" rel="noopener">
+            <a href="/sitemap.xml" className="hover:text-brand-accent transition-colors" target="_blank" rel="noopener">
               Sitemap
             </a>
           </p>

@@ -23,11 +23,12 @@ const OptimizedImage = ({
   fetchPriority = 'auto',
   style,
 }: OptimizedImageProps) => {
-  const [imgSrc, setImgSrc] = useState(src);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const activeSrc = failedSrc === src && fallbackSrc ? fallbackSrc : src;
 
   return (
     <img
-      src={imgSrc}
+      src={activeSrc}
       alt={alt}
       width={width}
       height={height}
@@ -37,8 +38,8 @@ const OptimizedImage = ({
       style={style}
       className={className}
       onError={() => {
-        if (fallbackSrc && imgSrc !== fallbackSrc) {
-          setImgSrc(fallbackSrc);
+        if (fallbackSrc && activeSrc !== fallbackSrc) {
+          setFailedSrc(src);
         }
       }}
     />
